@@ -2,6 +2,7 @@
 
 import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 
@@ -32,14 +33,14 @@ class TestLangfuseIntegration:
 
     def test_end_span_does_not_crash(self):
         """end_span() should not crash on no-op spans."""
-        from synthesis.packages.observability.spans import start_span, end_span
+        from synthesis.packages.observability.spans import end_span, start_span
         span = start_span("test_span", trace_id="test-1")
         end_span(span, success=True)
         # Should not raise
 
     def test_end_span_with_error(self):
         """end_span() with error should not crash."""
-        from synthesis.packages.observability.spans import start_span, end_span
+        from synthesis.packages.observability.spans import end_span, start_span
         span = start_span("test_span", trace_id="test-1")
         end_span(span, success=False, error="test error")
         # Should not raise
@@ -54,8 +55,10 @@ class TestLangfuseIntegration:
     def test_specialized_span_creators(self):
         """All specialized span creators should work."""
         from synthesis.packages.observability.spans import (
-            model_call_span, loop_iteration_span,
-            routing_decision_span, sandbox_span,
+            loop_iteration_span,
+            model_call_span,
+            routing_decision_span,
+            sandbox_span,
         )
         s1 = model_call_span("t1", "qwen", "ollama")
         s2 = loop_iteration_span("t1", "l1", 0, "reason")
@@ -75,8 +78,9 @@ class TestLangfuseIntegration:
     def test_golden_demo_produces_spans(self):
         """Golden demo should run without span errors."""
         import tempfile
-        from synthesis.packages.observability.ledger import JsonlLedger
+
         from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+        from synthesis.packages.observability.ledger import JsonlLedger
 
         # Setup golden repo
         tmpdir = tempfile.mkdtemp()

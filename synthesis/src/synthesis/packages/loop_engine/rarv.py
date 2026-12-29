@@ -9,20 +9,23 @@ from __future__ import annotations
 import os
 import uuid
 from dataclasses import dataclass, field
-from typing import Optional
 
+from synthesis.packages.loop_engine.gates import (
+    make_gate_result,
+    write_gate,
+)
 from synthesis.packages.loop_engine.termination import (
     LoopCounters,
 )
-from synthesis.packages.loop_engine.gates import (
-    make_gate_result, write_gate,
-)
 from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
-from synthesis.packages.observability.trace_completeness import trace_completeness_from_ledger
 from synthesis.packages.observability.spans import (
-    model_call_span, sandbox_span, end_span,
+    end_span,
+    model_call_span,
+    sandbox_span,
 )
-
+from synthesis.packages.observability.trace_completeness import (
+    trace_completeness_from_ledger,
+)
 
 # ── Optional Ollama import ───────────────────────────────────────────────────
 try:
@@ -108,7 +111,8 @@ def _call_ollama_for_reasoning(
 
         # Validate model response
         from synthesis.packages.loop_engine.model_validator import (
-            validate_model_response, extract_reasoning,
+            extract_reasoning,
+            validate_model_response,
         )
         validation = validate_model_response(response.content, model=ollama_model)
 
@@ -245,7 +249,7 @@ def phase_act(
 
     Returns dict with 'initial_pytest', 'patch', 'final_pytest'.
     """
-    from synthesis.packages.sandbox.runner import run_argv, SandboxViolation
+    from synthesis.packages.sandbox.runner import SandboxViolation, run_argv
 
     # ── Initial pytest ──
     try:
@@ -373,8 +377,8 @@ def run_golden_demo_rarv(
     ledger: JsonlLedger,
     repo_root: str,
     task_type: str = "bug_fix",
-    trace_id: Optional[str] = None,
-    model_pool: Optional[dict] = None,
+    trace_id: str | None = None,
+    model_pool: dict | None = None,
     ollama_host: str = "http://localhost:11434",
     ollama_model: str = "qwen2.5-coder:7b",
 ) -> GoldenDemoResult:

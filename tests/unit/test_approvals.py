@@ -1,6 +1,7 @@
 """Unit tests for approval system."""
 
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta
+
 from synthesis.packages.approvals.policy import Approval, approval_allows
 
 
@@ -27,7 +28,7 @@ class TestApprovals:
         assert not approval_allows(approval, "task-1", "sandbox_exec")
 
     def test_approval_expiry(self):
-        past = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        past = (datetime.now(UTC) - timedelta(hours=1)).isoformat()
         approval = Approval(
             task_id="task-1",
             requested_action="sandbox_exec",
@@ -37,7 +38,7 @@ class TestApprovals:
         assert not approval_allows(approval, "task-1", "sandbox_exec")
 
     def test_approval_not_expired(self):
-        future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+        future = (datetime.now(UTC) + timedelta(hours=1)).isoformat()
         approval = Approval(
             task_id="task-1",
             requested_action="sandbox_exec",

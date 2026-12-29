@@ -1,12 +1,13 @@
 """Unit tests for trace completeness scoring."""
 
+import json
 import os
 import tempfile
-import json
+
 from synthesis.packages.observability.trace_completeness import (
+    REQUIRED_EVENTS_BY_TASK,
     trace_completeness,
     trace_completeness_from_ledger,
-    REQUIRED_EVENTS_BY_TASK,
 )
 
 
@@ -39,8 +40,7 @@ class TestTraceCompleteness:
                 {"event_type": "route_decision", "trace_id": "t1"},
             ]
             with open(ledger_path, "w") as f:
-                for e in events:
-                    f.write(json.dumps(e) + "\n")
+                f.writelines(json.dumps(e) + "\n" for e in events)
 
             result = trace_completeness_from_ledger(ledger_path, "bug_fix")
             assert result["score"] > 0.0

@@ -14,7 +14,6 @@ import os
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import Optional
 
 # ── Optional OTel imports ──────────────────────────────────────────────────
 
@@ -50,10 +49,12 @@ def _init_tracer_provider():
         return
     try:
         from opentelemetry import trace
+        from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
+            OTLPSpanExporter,
+        )
+        from opentelemetry.sdk.resources import Resource
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
-        from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-        from opentelemetry.sdk.resources import Resource
 
         resource = Resource.create({
             "service.name": "synthesis",
@@ -87,7 +88,7 @@ class _NoOpSpan:
     """Minimal span-like object for when OTel is not available."""
     name: str = ""
     trace_id: str = ""
-    parent: Optional[_NoOpSpan] = None
+    parent: _NoOpSpan | None = None
     attributes: dict = field(default_factory=dict)
     start_time: float = 0.0
 
@@ -121,7 +122,7 @@ def _get_tracer():
 # ── Span creation ──────────────────────────────────────────────────────────
 
 def start_span(name: str, trace_id: str = "", kind: str = "INTERNAL",
-               attributes: Optional[dict] = None) -> _NoOpSpan:
+               attributes: dict | None = None) -> _NoOpSpan:
     """Create and start a span.
 
     Uses real OTel spans when available, no-op spans otherwise.
@@ -166,7 +167,7 @@ def end_span(span, success: bool = True, error: str = ""):
 
 @contextmanager
 def span_context(name: str, trace_id: str = "", kind: str = "INTERNAL",
-                 attributes: Optional[dict] = None):
+                 attributes: dict | None = None):
     """Context manager for a span. Usage:
 
     with span_context("model_call", trace_id="abc", kind="CLIENT",

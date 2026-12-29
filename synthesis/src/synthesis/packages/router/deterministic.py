@@ -1,7 +1,6 @@
 """Deterministic local-first router."""
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 SELECTABLE_MATURITY = {"full"}
 SELECTABLE_LIFECYCLE = {"serving", "warm"}
@@ -17,9 +16,9 @@ class TaskSpec:
 
 @dataclass
 class RoutingResult:
-    selected_model: Optional[str] = None
-    selected_backend: Optional[str] = None
-    locality: Optional[str] = None
+    selected_model: str | None = None
+    selected_backend: str | None = None
+    locality: str | None = None
     score: float = 0.0
     candidates_considered: int = 0
     rejection_reasons: list[dict] = field(default_factory=list)

@@ -1,11 +1,11 @@
 """Model pool discovery — probe all local backends."""
 
 
-from synthesis.packages.modelpool.adapters.ollama import OllamaAdapter
-from synthesis.packages.modelpool.adapters.lm_studio import LMStudioAdapter
-from synthesis.packages.modelpool.adapters.jan import JanAdapter
-from synthesis.packages.modelpool.adapters.mlx import MLXAdapter
 from synthesis.packages.modelpool.adapters.base import ModelBackendAdapter
+from synthesis.packages.modelpool.adapters.jan import JanAdapter
+from synthesis.packages.modelpool.adapters.lm_studio import LMStudioAdapter
+from synthesis.packages.modelpool.adapters.mlx import MLXAdapter
+from synthesis.packages.modelpool.adapters.ollama import OllamaAdapter
 
 
 def discover_model_pool(ledger=None) -> dict:

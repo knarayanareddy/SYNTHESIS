@@ -2,13 +2,14 @@
 
 import os
 import sys
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 import pytest
 import requests
-from synthesis.packages.modelpool.adapters.lm_studio import LMStudioAdapter
 from synthesis.packages.modelpool.adapters.base import ChatRequest
+from synthesis.packages.modelpool.adapters.lm_studio import LMStudioAdapter
 
 
 class TestLMStudioErrors:

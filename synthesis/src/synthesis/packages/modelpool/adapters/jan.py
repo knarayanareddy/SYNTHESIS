@@ -16,11 +16,13 @@ Jan does NOT support embeddings natively.
 
 from __future__ import annotations
 
-import requests
 from dataclasses import dataclass
 
+import requests
+
 from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse,
+    ChatRequest,
+    ChatResponse,
 )
 
 JAN_DEFAULT_HOST = "http://localhost:1337"

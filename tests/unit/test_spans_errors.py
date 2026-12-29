@@ -2,12 +2,17 @@
 
 import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 import pytest
 from synthesis.packages.observability.spans import (
-    start_span, end_span, span_context, spans_available,
-    model_call_span, sandbox_span,
+    end_span,
+    model_call_span,
+    sandbox_span,
+    span_context,
+    spans_available,
+    start_span,
 )
 
 

@@ -3,6 +3,7 @@
 import os
 import sys
 import tempfile
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 from synthesis.packages.codegraph.indexer import index_python_repo

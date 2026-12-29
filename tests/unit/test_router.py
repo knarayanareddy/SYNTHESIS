@@ -1,7 +1,8 @@
 """Unit tests for deterministic router and sanitizer."""
 
 from synthesis.packages.router.deterministic import (
-    select_model, TaskSpec,
+    TaskSpec,
+    select_model,
 )
 from synthesis.packages.router.sanitize import sanitize_model_name
 

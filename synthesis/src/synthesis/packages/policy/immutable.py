@@ -2,7 +2,6 @@
 
 from synthesis.packages.policy.constants import RUNTIME_MUTATION_BLOCKLIST
 
-
 IMMUTABLE_KEYS = frozenset(RUNTIME_MUTATION_BLOCKLIST)
 
 

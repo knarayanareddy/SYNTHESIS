@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from synthesis.packages.codegraph.graph_store import CodeGraph, GraphNode
 
@@ -33,7 +32,7 @@ class CRGReport:
         }
 
 
-def _infer_test_file(file_path: str) -> Optional[str]:
+def _infer_test_file(file_path: str) -> str | None:
     """Heuristic: given src/X/foo.py, look for tests/test_X.py or tests/X/test_foo.py."""
     parts = file_path.replace("\\", "/").split("/")
 

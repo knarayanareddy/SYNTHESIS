@@ -3,14 +3,15 @@
 import os
 import sys
 import tempfile
+
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 from synthesis.packages.sandbox.toctou import (
+    is_toctou_safe,
     open_workspace_dir_safe,
     safe_resolve_under_workspace,
-    is_toctou_safe,
 )
 
 

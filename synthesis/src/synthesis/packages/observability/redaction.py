@@ -45,10 +45,7 @@ def redact_payload(payload: dict) -> tuple[dict, bool]:
     result = {}
 
     for key, value in payload.items():
-        if _SECRET_KEY_PATTERNS.search(str(key)):
-            result[key] = REDACTED_PLACEHOLDER
-            redacted_any = True
-        elif _detect_secrets_in_value(value):
+        if _SECRET_KEY_PATTERNS.search(str(key)) or _detect_secrets_in_value(value):
             result[key] = REDACTED_PLACEHOLDER
             redacted_any = True
         elif isinstance(value, dict):

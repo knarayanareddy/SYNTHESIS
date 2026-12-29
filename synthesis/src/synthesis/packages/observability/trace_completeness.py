@@ -2,7 +2,6 @@
 
 import json
 import os
-from typing import Optional
 
 REQUIRED_EVENTS_BY_TASK: dict[str, set[str]] = {
     "bug_fix": {
@@ -79,7 +78,7 @@ def trace_completeness(
 def trace_completeness_from_ledger(
     path: str,
     task_type: str,
-    trace_id: Optional[str] = None,
+    trace_id: str | None = None,
 ) -> dict:
     """Compute trace completeness by reading events from a ledger file.
 

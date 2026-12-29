@@ -1,7 +1,11 @@
 """Unit tests for immutable policy."""
 
 import pytest
-from synthesis.packages.policy.immutable import is_immutable, assert_mutable, validate_mutation
+from synthesis.packages.policy.immutable import (
+    assert_mutable,
+    is_immutable,
+    validate_mutation,
+)
 
 
 class TestImmutablePolicy:

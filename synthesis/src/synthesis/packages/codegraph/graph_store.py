@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from collections import defaultdict
+from dataclasses import dataclass, field
+
 from synthesis.packages.codegraph.python_ast_parser import (
-    GraphNode, GraphEdge, ParsedFile,
+    GraphEdge,
+    GraphNode,
+    ParsedFile,
 )
 
 

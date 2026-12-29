@@ -2,10 +2,15 @@
 
 import os
 import tempfile
+
 import pytest
 from synthesis.packages.sandbox.runner import (
-    validate_argv, run_argv, parse_shell_string_forbidden,
-    canonicalize_workspace_path, SandboxViolation, SandboxDecision,
+    SandboxDecision,
+    SandboxViolation,
+    canonicalize_workspace_path,
+    parse_shell_string_forbidden,
+    run_argv,
+    validate_argv,
 )
 
 

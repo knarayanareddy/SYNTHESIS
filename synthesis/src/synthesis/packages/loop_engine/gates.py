@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Literal
+from typing import Literal
 
 GateSeverity = Literal["blocking", "warning", "informational"]
 GateResultStatus = Literal["pass", "fail", "escalate", "skip_with_reason"]
@@ -58,7 +58,7 @@ def make_gate_result(
     loop_id: str = "",
     iteration: int = 0,
     next_action: str = "",
-    evidence: Optional[dict] = None,
+    evidence: dict | None = None,
 ) -> GateResult:
     """Create a validated GateResult. Raises ValueError if blocking gate skip is forbidden."""
     if (

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-
 # Maximum reasonable response length (prevents runaway generation)
 MAX_RESPONSE_LENGTH = 32_768  # 32KB
 MIN_RESPONSE_LENGTH = 1       # At least one non-whitespace character
