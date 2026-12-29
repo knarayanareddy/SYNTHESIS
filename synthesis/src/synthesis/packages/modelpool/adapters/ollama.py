@@ -2,10 +2,9 @@
 
 import requests
 from dataclasses import dataclass
-from typing import Optional
 
 from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse, StreamChunk,
+    ChatRequest, ChatResponse,
 )
 
 

@@ -18,7 +18,11 @@ RUNTIME_MUTATION_BLOCKLIST = [
 ]
 
 # Re-export sandbox allow/deny lists for policy module
-from synthesis.packages.sandbox.runner import COMMAND_ALLOWLIST, COMMAND_DENYLIST, SHELL_METACHARACTERS
+from synthesis.packages.sandbox.runner import (  # noqa: E402
+    COMMAND_ALLOWLIST,
+    COMMAND_DENYLIST,
+    SHELL_METACHARACTERS,
+)
 
 __all__ = [
     "RUNTIME_MUTATION_BLOCKLIST",

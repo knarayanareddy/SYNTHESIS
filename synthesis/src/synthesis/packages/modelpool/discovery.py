@@ -1,6 +1,5 @@
 """Model pool discovery — probe all local backends."""
 
-from typing import Optional
 
 from synthesis.packages.modelpool.adapters.ollama import OllamaAdapter
 from synthesis.packages.modelpool.adapters.lm_studio import LMStudioAdapter

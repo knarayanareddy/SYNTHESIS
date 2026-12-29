@@ -8,7 +8,6 @@ to downstream systems. Model output must never reach shell or eval directly.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 # Maximum reasonable response length (prevents runaway generation)

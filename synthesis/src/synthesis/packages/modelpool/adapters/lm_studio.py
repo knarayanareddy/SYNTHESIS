@@ -13,10 +13,9 @@ from __future__ import annotations
 
 import requests
 from dataclasses import dataclass
-from typing import Optional
 
 from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse, StreamChunk,
+    ChatRequest, ChatResponse,
 )
 
 LM_STUDIO_DEFAULT_HOST = "http://localhost:1234"

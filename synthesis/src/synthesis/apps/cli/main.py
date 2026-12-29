@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import os, sys, json, time
-from pathlib import Path
+import os
+import json
+import time
 from typing import Optional
 
 import typer
@@ -284,8 +285,8 @@ def ledger(
 ):
     """Verify a ledger file."""
     from synthesis.packages.observability.ledger import JsonlLedger
-    l = JsonlLedger(path)
-    verification = l.verify()
+    ledger_obj = JsonlLedger(path)
+    verification = ledger_obj.verify()
     if verification.valid:
         console.print(f"[green]✅ Ledger verified: {verification.total_events} events, chain intact[/green]")
     else:

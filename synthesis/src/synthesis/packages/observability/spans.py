@@ -20,7 +20,7 @@ from typing import Optional
 
 try:
     from opentelemetry import trace
-    from opentelemetry.trace import SpanKind, Status, StatusCode
+    from opentelemetry.trace import SpanKind
     _OTEL_AVAILABLE = True
 except ImportError:
     _OTEL_AVAILABLE = False

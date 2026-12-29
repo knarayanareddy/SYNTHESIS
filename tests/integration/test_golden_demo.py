@@ -8,8 +8,6 @@ import os
 import sys
 import json
 import tempfile
-import shutil
-from pathlib import Path
 
 # Ensure synthesis is importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
@@ -54,7 +52,7 @@ class TestGoldenDemo:
 
     def test_golden_demo_full_flow(self):
         """Golden demo end-to-end: graph → CRG → pytest(fail) → patch → pytest(pass) → verify."""
-        from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
+        from synthesis.packages.observability.ledger import JsonlLedger
         from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
 
         with tempfile.TemporaryDirectory() as tmpdir:

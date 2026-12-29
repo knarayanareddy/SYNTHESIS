@@ -1,12 +1,13 @@
 """Error path tests for spans — verify span wrapping handles failures."""
 
-import os, sys
+import os
+import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 import pytest
 from synthesis.packages.observability.spans import (
     start_span, end_span, span_context, spans_available,
-    model_call_span, loop_iteration_span, routing_decision_span, sandbox_span,
+    model_call_span, sandbox_span,
 )
 
 
@@ -29,7 +30,6 @@ class TestSpansErrors:
 
     def test_span_context_sets_error_on_exception(self):
         """Span should be ended with error status when exception occurs."""
-        span = start_span("test", trace_id="t1")
         try:
             with span_context("test_ctx", trace_id="t1"):
                 raise RuntimeError("simulated failure")

@@ -1,10 +1,12 @@
 """Error injection tests for Jan adapter — verifies graceful handling."""
 
-import os, sys
+import os
+import sys
 from unittest.mock import patch, MagicMock
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
-import pytest, requests
+import pytest
+import requests
 from synthesis.packages.modelpool.adapters.jan import JanAdapter
 from synthesis.packages.modelpool.adapters.base import ChatRequest
 

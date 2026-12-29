@@ -2,7 +2,6 @@
 
 import os
 import tempfile
-import pytest
 from synthesis.packages.codegraph.patch_writer import apply_patch
 
 
@@ -23,10 +22,10 @@ class TestPatchWriterProperties:
                 result = f.read()
 
             lines = result.splitlines()
-            assert any("return 42" in l for l in lines)
-            assert any("return 2" in l for l in lines)
-            assert any("def foo():" in l for l in lines)
-            assert any("def bar():" in l for l in lines)
+            assert any("return 42" in line for line in lines)
+            assert any("return 2" in line for line in lines)
+            assert any("def foo():" in line for line in lines)
+            assert any("def bar():" in line for line in lines)
 
     def test_patch_preserves_indentation(self):
         """Patching should preserve the original line's indentation."""

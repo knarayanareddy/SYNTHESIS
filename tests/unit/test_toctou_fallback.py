@@ -1,6 +1,7 @@
 """Test TOCTOU fallback warning when toctou module is not importable."""
 
-import os, sys, logging
+import os
+import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 

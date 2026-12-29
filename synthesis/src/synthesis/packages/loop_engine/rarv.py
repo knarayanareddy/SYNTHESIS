@@ -12,17 +12,15 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from synthesis.packages.loop_engine.termination import (
-    LoopBudget, LoopCounters, should_stop,
+    LoopCounters,
 )
 from synthesis.packages.loop_engine.gates import (
     make_gate_result, write_gate,
 )
-from synthesis.packages.loop_engine.hashing import stable_state_hash
 from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 from synthesis.packages.observability.trace_completeness import trace_completeness_from_ledger
 from synthesis.packages.observability.spans import (
-    model_call_span, loop_iteration_span, routing_decision_span,
-    sandbox_span, end_span,
+    model_call_span, sandbox_span, end_span,
 )
 
 
@@ -392,7 +390,6 @@ def run_golden_demo_rarv(
     loop_id = str(uuid.uuid4())
 
     ctx = LedgerContext(ledger, trace_id)
-    budget = LoopBudget(task_type=task_type)
     counters = LoopCounters()
 
     result = GoldenDemoResult(loop_id=loop_id, trace_id=trace_id, status="running", reason="")

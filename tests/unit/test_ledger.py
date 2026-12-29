@@ -1,10 +1,9 @@
 """Unit tests for ledger append, redaction, verification, and corruption detection."""
 
 import os
-import json
 import tempfile
 import pytest
-from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext, LedgerVerificationResult
+from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 
 
 class TestLedger:

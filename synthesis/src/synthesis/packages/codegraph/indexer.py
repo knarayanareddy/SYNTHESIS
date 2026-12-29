@@ -9,7 +9,6 @@ from typing import Optional
 
 from synthesis.packages.codegraph.python_ast_parser import parse_python_file
 from synthesis.packages.codegraph.graph_store import CodeGraph
-from synthesis.packages.sandbox.runner import canonicalize_workspace_path
 
 
 @dataclass

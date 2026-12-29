@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 import statistics
 from dataclasses import dataclass, field
-from typing import Callable, Optional
+from typing import Callable
 
 
 @dataclass
@@ -126,11 +126,10 @@ def benchmark_golden_demo(
     """
     from synthesis.packages.observability.ledger import JsonlLedger
     from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
-    import tempfile, os
+    import tempfile
+    import os
 
     all_samples: list[PerfSample] = []
-    reason_samples: list[PerfSample] = []
-    act_samples: list[PerfSample] = []
 
     total_runs = warmup + runs
 
