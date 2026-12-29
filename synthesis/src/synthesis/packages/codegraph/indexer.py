@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 from dataclasses import dataclass
-from typing import Optional
+from pathlib import Path
 
-from synthesis.packages.codegraph.python_ast_parser import parse_python_file
 from synthesis.packages.codegraph.graph_store import CodeGraph
+from synthesis.packages.codegraph.python_ast_parser import parse_python_file
 
 
 @dataclass
@@ -21,7 +20,7 @@ class GraphQuotas:
 
 def index_python_repo(
     repo_root: str,
-    quotas: Optional[GraphQuotas] = None,
+    quotas: GraphQuotas | None = None,
     ledger=None,
     trace_id: str = "",
 ) -> CodeGraph:

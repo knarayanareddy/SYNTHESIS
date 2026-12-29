@@ -2,7 +2,6 @@
 
 from synthesis.packages.approvals.policy import Approval
 
-
 APPROVAL_EVENTS = [
     "approval_requested",
     "approval_approved",

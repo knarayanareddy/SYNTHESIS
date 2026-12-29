@@ -25,8 +25,8 @@ from synthesis.packages.sandbox.runner import (  # noqa: E402
 )
 
 __all__ = [
-    "RUNTIME_MUTATION_BLOCKLIST",
     "COMMAND_ALLOWLIST",
     "COMMAND_DENYLIST",
+    "RUNTIME_MUTATION_BLOCKLIST",
     "SHELL_METACHARACTERS",
 ]

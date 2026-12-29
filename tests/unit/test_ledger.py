@@ -2,6 +2,7 @@
 
 import os
 import tempfile
+
 import pytest
 from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 
@@ -84,7 +85,10 @@ class TestLedger:
             assert verification.valid
 
     def test_ledger_secret_detection(self):
-        from synthesis.packages.observability.redaction import redact_payload, assert_no_secrets
+        from synthesis.packages.observability.redaction import (
+            assert_no_secrets,
+            redact_payload,
+        )
 
         payload = {"password": "secret123", "normal": "ok"}
         redacted, changed = redact_payload(payload)

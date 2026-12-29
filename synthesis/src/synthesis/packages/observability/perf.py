@@ -6,10 +6,10 @@ Results are stored in ledger-compatible format for future comparison.
 
 from __future__ import annotations
 
-import time
 import statistics
+import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 
 @dataclass
@@ -124,10 +124,11 @@ def benchmark_golden_demo(
     Returns:
         Dict with phase reports and overall summary.
     """
-    from synthesis.packages.observability.ledger import JsonlLedger
-    from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
-    import tempfile
     import os
+    import tempfile
+
+    from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+    from synthesis.packages.observability.ledger import JsonlLedger
 
     all_samples: list[PerfSample] = []
 

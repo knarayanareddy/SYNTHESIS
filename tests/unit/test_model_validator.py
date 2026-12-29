@@ -2,12 +2,13 @@
 
 import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 from synthesis.packages.loop_engine.model_validator import (
-    validate_model_response,
-    extract_reasoning,
     MAX_RESPONSE_LENGTH,
+    extract_reasoning,
+    validate_model_response,
 )
 
 

@@ -11,11 +11,13 @@ Streaming is supported but not implemented in Phase 3.
 
 from __future__ import annotations
 
-import requests
 from dataclasses import dataclass
 
+import requests
+
 from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse,
+    ChatRequest,
+    ChatResponse,
 )
 
 LM_STUDIO_DEFAULT_HOST = "http://localhost:1234"

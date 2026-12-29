@@ -1,12 +1,13 @@
 """Ollama adapter — Phase 0 full-maturity adapter."""
 
-import requests
 from dataclasses import dataclass
 
-from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse,
-)
+import requests
 
+from synthesis.packages.modelpool.adapters.base import (
+    ChatRequest,
+    ChatResponse,
+)
 
 OLLAMA_DEFAULT_HOST = "http://localhost:11434"
 OLLAMA_TIMEOUT_SEC = 1.5

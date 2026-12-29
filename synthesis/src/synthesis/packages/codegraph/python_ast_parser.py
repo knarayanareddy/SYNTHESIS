@@ -5,7 +5,6 @@ from __future__ import annotations
 import ast
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 PARSER_VERSION = "python-ast-v1"
 
@@ -18,7 +17,7 @@ class GraphNode:
     kind: str  # function, class, method, module, variable
     file_path: str
     line_number: int
-    docstring: Optional[str] = None
+    docstring: str | None = None
     taint: str = "tool_observed"
 
     def to_dict(self) -> dict:
@@ -71,7 +70,7 @@ class _GraphifyVisitor(ast.NodeVisitor):
         self.file_path = file_path
         self.nodes: list[GraphNode] = []
         self.edges: list[GraphEdge] = []
-        self._current_class: Optional[str] = None
+        self._current_class: str | None = None
         self._module_name = Path(file_path).stem
 
     def _symbol_id(self, name: str, kind: str) -> str:
@@ -118,7 +117,7 @@ class _GraphifyVisitor(ast.NodeVisitor):
                         best_effort=True,
                     ))
 
-    def _resolve_call_target(self, node: ast.Call) -> Optional[str]:
+    def _resolve_call_target(self, node: ast.Call) -> str | None:
         """Best-effort call target resolution."""
         if isinstance(node.func, ast.Name):
             return node.func.id
@@ -142,7 +141,7 @@ def parse_python_file(
 
     if not path.exists():
         return ParsedFile(file_path=file_path, errors=[f"File not found: {full_path}"])
-    if not path.suffix == ".py":
+    if path.suffix != ".py":
         return ParsedFile(file_path=file_path, errors=[f"Not a Python file: {file_path}"])
 
     try:

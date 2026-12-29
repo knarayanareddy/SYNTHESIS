@@ -5,8 +5,8 @@ All writes are sandbox-validated against workspace."""
 
 from __future__ import annotations
 
-from pathlib import Path
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass

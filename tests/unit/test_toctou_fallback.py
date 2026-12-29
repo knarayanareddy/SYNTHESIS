@@ -2,6 +2,7 @@
 
 import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 
@@ -13,6 +14,7 @@ class TestTOCTOUFallback:
         The module already has the try/except fallback pattern built in.
         """
         import tempfile
+
         from synthesis.packages.sandbox.runner import canonicalize_workspace_path
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -23,6 +25,7 @@ class TestTOCTOUFallback:
     def test_run_argv_works_with_toctou_integrated(self):
         """run_argv should work with the integrated TOCTOU path."""
         import tempfile
+
         from synthesis.packages.sandbox.runner import run_argv
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -33,6 +36,7 @@ class TestTOCTOUFallback:
     def test_validate_argv_works_with_toctou_integrated(self):
         """validate_argv should work with the integrated TOCTOU path."""
         import tempfile
+
         from synthesis.packages.sandbox.runner import validate_argv
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -42,6 +46,7 @@ class TestTOCTOUFallback:
     def test_path_escape_still_blocked_with_toctou(self):
         """Path escape should be blocked regardless of TOCTOU availability."""
         import tempfile
+
         from synthesis.packages.sandbox.runner import validate_argv
 
         with tempfile.TemporaryDirectory() as tmpdir:

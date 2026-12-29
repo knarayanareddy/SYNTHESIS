@@ -1,7 +1,7 @@
 """Model backend adapter protocol and shared types."""
 
 from dataclasses import dataclass
-from typing import Optional, Protocol
+from typing import Protocol
 
 
 @dataclass
@@ -19,14 +19,14 @@ class ChatResponse:
     content: str
     prompt_tokens: int = 0
     completion_tokens: int = 0
-    raw: Optional[dict] = None
+    raw: dict | None = None
 
 
 @dataclass
 class StreamChunk:
     delta: str
-    finish_reason: Optional[str] = None
-    raw: Optional[dict] = None
+    finish_reason: str | None = None
+    raw: dict | None = None
 
 
 class ModelBackendAdapter(Protocol):

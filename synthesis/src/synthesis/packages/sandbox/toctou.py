@@ -10,9 +10,9 @@ with F_GETPATH to verify no symlink component exists in the final path.
 
 from __future__ import annotations
 
+import errno
 import os
 import sys
-import errno
 
 # ── Platform detection ────────────────────────────────────────────────────────
 

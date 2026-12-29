@@ -4,9 +4,9 @@ Verifies all 19 golden demo pass conditions from Section 9 of the
 Canonical Architecture Document v1.0.
 """
 
+import json
 import os
 import sys
-import json
 import tempfile
 
 # Ensure synthesis is importable
@@ -52,8 +52,8 @@ class TestGoldenDemo:
 
     def test_golden_demo_full_flow(self):
         """Golden demo end-to-end: graph → CRG → pytest(fail) → patch → pytest(pass) → verify."""
-        from synthesis.packages.observability.ledger import JsonlLedger
         from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+        from synthesis.packages.observability.ledger import JsonlLedger
 
         with tempfile.TemporaryDirectory() as tmpdir:
             repo = _setup_golden_repo(tmpdir)
@@ -224,8 +224,8 @@ class TestGoldenDemo:
 
     def test_crg_maps_to_test_auth(self):
         """CRG maps normalize_token to tests/test_auth.py."""
-        from synthesis.packages.codegraph.indexer import index_python_repo
         from synthesis.packages.codegraph.crg import propagate_change
+        from synthesis.packages.codegraph.indexer import index_python_repo
 
         with tempfile.TemporaryDirectory() as tmpdir:
             repo = _setup_golden_repo(tmpdir)
@@ -238,9 +238,11 @@ class TestGoldenDemo:
 
     def test_trace_completeness_after_demo(self):
         """Trace completeness from actual ledger output should be 1.0."""
-        from synthesis.packages.observability.ledger import JsonlLedger
-        from synthesis.packages.observability.trace_completeness import trace_completeness_from_ledger
         from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+        from synthesis.packages.observability.ledger import JsonlLedger
+        from synthesis.packages.observability.trace_completeness import (
+            trace_completeness_from_ledger,
+        )
 
         with tempfile.TemporaryDirectory() as tmpdir:
             repo = _setup_golden_repo(tmpdir)
@@ -256,8 +258,8 @@ class TestGoldenDemo:
 
     def test_ledger_verification_passes(self):
         """Ledger verifies successfully after golden demo."""
-        from synthesis.packages.observability.ledger import JsonlLedger
         from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+        from synthesis.packages.observability.ledger import JsonlLedger
 
         with tempfile.TemporaryDirectory() as tmpdir:
             repo = _setup_golden_repo(tmpdir)
@@ -270,7 +272,10 @@ class TestGoldenDemo:
 
     def test_sandbox_argv_only_in_demo(self):
         """Golden demo uses only argv arrays, no shell strings."""
-        from synthesis.packages.sandbox.runner import parse_shell_string_forbidden, SandboxViolation
+        from synthesis.packages.sandbox.runner import (
+            SandboxViolation,
+            parse_shell_string_forbidden,
+        )
 
         with pytest.raises(SandboxViolation):
             parse_shell_string_forbidden("pytest tests/test_auth.py")

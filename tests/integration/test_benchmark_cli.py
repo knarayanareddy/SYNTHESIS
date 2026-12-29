@@ -1,9 +1,10 @@
 """Benchmark CLI integration tests."""
 
 import os
-import sys
 import subprocess
+import sys
 import tempfile
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 

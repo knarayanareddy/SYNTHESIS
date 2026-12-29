@@ -3,12 +3,13 @@
 import os
 import sys
 import tempfile
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
-from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 from synthesis.packages.loop_engine.model_validator import (
     validate_model_response,
 )
+from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 
 
 class TestModelCallFailed:

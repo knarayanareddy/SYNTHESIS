@@ -1,8 +1,9 @@
 """Live Ollama conformance tests — runs only when OLLAMA_HOST is set."""
 
 import os
-import requests
+
 import pytest
+import requests
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
@@ -40,8 +41,8 @@ class TestOllamaLive:
     @pytest.mark.skipif(False, reason="Requires running Ollama")
     def test_ollama_chat_real(self):
         """Test real Ollama chat call."""
-        from synthesis.packages.modelpool.adapters.ollama import OllamaAdapter
         from synthesis.packages.modelpool.adapters.base import ChatRequest
+        from synthesis.packages.modelpool.adapters.ollama import OllamaAdapter
 
         adapter = OllamaAdapter(host=OLLAMA_HOST)
         models = adapter.discover()

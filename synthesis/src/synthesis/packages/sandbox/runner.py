@@ -6,12 +6,11 @@ symlink race conditions between check and use.
 """
 from __future__ import annotations
 
+import logging
 import os
 import subprocess
-import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger("synthesis.sandbox")
 
@@ -149,7 +148,7 @@ def _contains_shell_metacharacters(argv: list[str]) -> bool:
     return False
 
 
-def validate_argv(argv: list[str], workspace: str, cwd: Optional[str] = None) -> SandboxDecision:
+def validate_argv(argv: list[str], workspace: str, cwd: str | None = None) -> SandboxDecision:
     if not argv:
         return SandboxDecision(False, "", argv, "Empty argv denied", workspace)
     command = argv[0]
@@ -179,7 +178,7 @@ def validate_argv(argv: list[str], workspace: str, cwd: Optional[str] = None) ->
 
 
 def run_argv(
-    argv: list[str], workspace: str, cwd: Optional[str] = None,
+    argv: list[str], workspace: str, cwd: str | None = None,
     timeout_sec: int = 60,
 ) -> SandboxResult:
     decision = validate_argv(argv, workspace, cwd)

@@ -2,13 +2,16 @@
 
 import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
-from synthesis.packages.loop_engine.termination import (
-    LoopBudget, LoopCounters, should_stop,
-)
 from synthesis.packages.loop_engine.gates import make_gate_result
 from synthesis.packages.loop_engine.hashing import stable_state_hash
+from synthesis.packages.loop_engine.termination import (
+    LoopBudget,
+    LoopCounters,
+    should_stop,
+)
 
 
 class TestLoopMultiIteration:
@@ -28,7 +31,7 @@ class TestLoopMultiIteration:
         budget = LoopBudget(task_type="bug_fix")
         counters = LoopCounters(repeated_state_hash_count=1)
 
-        stop, reason = should_stop(budget, counters)
+        stop, _reason = should_stop(budget, counters)
         assert not stop
 
     def test_same_failed_gate_detection(self):

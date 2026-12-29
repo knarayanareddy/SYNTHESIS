@@ -7,11 +7,10 @@ import json
 import os
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 
 from synthesis.packages.observability.event_registry import ALLOWED_EVENT_TYPES
-from synthesis.packages.observability.redaction import redact_payload, assert_no_secrets
+from synthesis.packages.observability.redaction import assert_no_secrets, redact_payload
 
 
 @dataclass
@@ -39,7 +38,7 @@ class JsonlLedger:
 
     def __init__(self, path: str):
         self.path = path
-        self._prev_hash: Optional[str] = None
+        self._prev_hash: str | None = None
         self._event_count = 0
         # Load existing events to determine prev_hash
         if os.path.exists(path):
@@ -75,7 +74,7 @@ class JsonlLedger:
             "schema_version": "1.0",
             "event_id": str(uuid.uuid4()),
             "trace_id": trace_id,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "event_type": event_type,
             "payload": redacted,
             "redaction_applied": True,
@@ -104,7 +103,7 @@ class JsonlLedger:
         except Exception as e:
             return LedgerVerificationResult(False, 0, 0, f"Read error: {e}")
 
-        prev_hash: Optional[str] = None
+        prev_hash: str | None = None
         for i, line in enumerate(lines):
             line = line.strip()
             if not line:

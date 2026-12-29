@@ -2,10 +2,9 @@
 
 import json
 import os
-from typing import Optional
 
 
-def load_routing_weights(weights_path: Optional[str] = None) -> dict:
+def load_routing_weights(weights_path: str | None = None) -> dict:
     """Load routing weights from config file."""
     if weights_path is None:
         weights_path = os.path.join(

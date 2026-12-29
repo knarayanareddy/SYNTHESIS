@@ -1,14 +1,20 @@
 """Unit tests for loop engine: termination, gates, hashing."""
 
 import pytest
-from synthesis.packages.loop_engine.termination import (
-    LoopBudget, LoopCounters, should_stop,
-)
 from synthesis.packages.loop_engine.gates import (
-    make_gate_result, BLOCKING_GATES,
+    BLOCKING_GATES,
     POLICY_ALLOWS_BLOCKING_SKIP,
+    make_gate_result,
 )
-from synthesis.packages.loop_engine.hashing import stable_state_hash, HASH_INCLUDED_FIELDS
+from synthesis.packages.loop_engine.hashing import (
+    HASH_INCLUDED_FIELDS,
+    stable_state_hash,
+)
+from synthesis.packages.loop_engine.termination import (
+    LoopBudget,
+    LoopCounters,
+    should_stop,
+)
 
 
 class TestTermination:

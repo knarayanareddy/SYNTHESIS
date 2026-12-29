@@ -1,16 +1,15 @@
 """Route outcome writer."""
 
-from typing import Optional
 
 
 def write_route_outcome(
     ctx,
     decision,
     task_success: bool,
-    verifier_score: Optional[float] = None,
-    tests_passed: Optional[bool] = None,
+    verifier_score: float | None = None,
+    tests_passed: bool | None = None,
     escalated: bool = False,
-    failure_reason: Optional[str] = None,
+    failure_reason: str | None = None,
 ) -> dict:
     """Write a route_outcome event to the ledger."""
     return ctx.append("route_outcome", {

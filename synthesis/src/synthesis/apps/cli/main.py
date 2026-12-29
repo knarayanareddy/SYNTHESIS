@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import os
 import json
+import os
 import time
-from typing import Optional
 
 import typer
 from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
+from rich.table import Table
 
 app = typer.Typer(
     name="synthesis",
@@ -204,7 +203,7 @@ def run(
     repo: str = typer.Option(..., "--repo", "-r", help="Path to repository"),
     ollama_host: str = typer.Option("http://localhost:11434", "--ollama-host"),
     ollama_model: str = typer.Option("qwen2.5-coder:7b", "--ollama-model"),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Write result JSON to file"),
+    output: str | None = typer.Option(None, "--output", "-o", help="Write result JSON to file"),
 ):
     """Run a synthesis task against a repository."""
     task_map = {"bugfix": "bug_fix", "code_review": "code_review", "test_generation": "test_generation"}
@@ -216,8 +215,8 @@ def run(
 
     console.print(Panel.fit(f"[bold blue]SYNTHESIS Run[/bold blue]\nTask: {task_type}\nRepo: {repo}"))
 
-    from synthesis.packages.observability.ledger import JsonlLedger
     from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv
+    from synthesis.packages.observability.ledger import JsonlLedger
 
     ledger_path = os.path.join(repo, ".synthesis", "ledger.jsonl")
     ledger = JsonlLedger(ledger_path)
@@ -299,7 +298,9 @@ def dashboard(
     ledger_path: str = typer.Option(..., "--ledger", "-l", help="Path to ledger file"),
 ):
     """Show a minimal dashboard from ledger data."""
-    from synthesis.packages.observability.trace_completeness import trace_completeness_from_ledger
+    from synthesis.packages.observability.trace_completeness import (
+        trace_completeness_from_ledger,
+    )
     console.print(Panel.fit("[bold blue]SYNTHESIS Dashboard[/bold blue]"))
     for task_type in ["bug_fix", "code_review", "test_generation"]:
         completeness = trace_completeness_from_ledger(ledger_path, task_type)
@@ -316,7 +317,7 @@ def benchmark(
     runs: int = typer.Option(10, "--runs", "-n", help="Number of measurement runs"),
     warmup: int = typer.Option(2, "--warmup", "-w", help="Number of warmup runs"),
     ollama_model: str = typer.Option("qwen2.5-coder:7b", "--ollama-model", help="Ollama model to use"),
-    json_output: Optional[str] = typer.Option(None, "--json", "-j", help="Write benchmark JSON to file"),
+    json_output: str | None = typer.Option(None, "--json", "-j", help="Write benchmark JSON to file"),
 ):
     """Benchmark the golden demo and report P50/P95/P99 latency."""
     console.print(Panel.fit("[bold blue]SYNTHESIS Benchmark[/bold blue]"))
