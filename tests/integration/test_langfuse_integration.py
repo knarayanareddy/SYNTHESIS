@@ -1,9 +1,9 @@
 """Langfuse integration smoke tests — verifies span infrastructure works."""
 
-import os, sys
+import os
+import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
-import pytest
 
 
 class TestLangfuseIntegration:
@@ -83,10 +83,12 @@ class TestLangfuseIntegration:
         repo = os.path.join(tmpdir, "golden_demo_repo")
         os.makedirs(os.path.join(repo, "src"))
         os.makedirs(os.path.join(repo, "tests"))
-        with open(os.path.join(repo, "src", "__init__.py"), "w"): pass
+        with open(os.path.join(repo, "src", "__init__.py"), "w"):
+            pass
         with open(os.path.join(repo, "src", "auth.py"), "w") as f:
             f.write("def normalize_token(token: str) -> str:\n    return token.lower()\n")
-        with open(os.path.join(repo, "tests", "__init__.py"), "w"): pass
+        with open(os.path.join(repo, "tests", "__init__.py"), "w"):
+            pass
         with open(os.path.join(repo, "tests", "test_auth.py"), "w") as f:
             f.write("from src.auth import normalize_token\n\n\ndef test_token_normalization_strips_whitespace():\n    assert normalize_token(\"  ABC  \") == \"abc\"\n")
 
@@ -95,7 +97,8 @@ class TestLangfuseIntegration:
         result = run_golden_demo_rarv(ledger=ledger, repo_root=repo)
 
         assert result.status == "success"
-        import shutil; shutil.rmtree(tmpdir)
+        import shutil
+        shutil.rmtree(tmpdir)
 
     def test_docker_compose_file_exists(self):
         """Docker Compose file should exist and be valid YAML."""
@@ -118,4 +121,4 @@ class TestLangfuseIntegration:
                 content = f.read()
             assert "postgres:" in content
             assert "langfuse:" in content
-            assert "version:" in content
+            assert "services:" in content

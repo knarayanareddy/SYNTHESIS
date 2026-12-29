@@ -1,6 +1,5 @@
 """Unit tests for approval system."""
 
-import pytest
 from datetime import datetime, timezone, timedelta
 from synthesis.packages.approvals.policy import Approval, approval_allows
 

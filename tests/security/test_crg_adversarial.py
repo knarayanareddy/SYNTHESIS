@@ -2,12 +2,10 @@
 
 import os
 import sys
-import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
-import pytest
 from synthesis.packages.codegraph.graph_store import CodeGraph
-from synthesis.packages.codegraph.python_ast_parser import GraphNode, parse_python_file
+from synthesis.packages.codegraph.python_ast_parser import GraphNode
 from synthesis.packages.codegraph.crg import propagate_change
 
 

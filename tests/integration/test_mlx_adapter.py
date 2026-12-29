@@ -1,6 +1,7 @@
 """MLX adapter conformance tests — runs only when MLX_HOST is set on Apple Silicon."""
 
-import os, sys
+import os
+import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesis", "src"))
 
 import pytest
@@ -71,7 +72,6 @@ class TestMLXAdapter:
     @pytest.mark.skipif(True, reason="MLX not available in CI")
     def test_mlx_unsupported_platform_health(self, adapter):
         """On Linux CI, MLX should report unsupported_platform."""
-        import platform, sys
         if not adapter.is_platform_supported():
             health = adapter.health()
             assert "unsupported_platform" in str(health.get("error", ""))

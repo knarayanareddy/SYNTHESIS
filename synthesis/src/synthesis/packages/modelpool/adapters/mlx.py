@@ -14,15 +14,13 @@ MLX does NOT support embeddings natively.
 
 from __future__ import annotations
 
-import os
 import sys
 import platform
 import requests
 from dataclasses import dataclass
-from typing import Optional
 
 from synthesis.packages.modelpool.adapters.base import (
-    ChatRequest, ChatResponse, StreamChunk,
+    ChatRequest, ChatResponse,
 )
 
 MLX_DEFAULT_HOST = "http://localhost:8080"

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "synthesi
 
 from synthesis.packages.observability.ledger import JsonlLedger, LedgerContext
 from synthesis.packages.loop_engine.model_validator import (
-    validate_model_response, ModelResponseValidation,
+    validate_model_response,
 )
 
 
@@ -64,5 +64,5 @@ class TestModelCallFailed:
         # The stub path emits model_call_started/completed, not failed.
         # The failed path would be triggered by real Ollama + empty response.
         # We verify the event type exists and the loop knows about it.
-        from synthesis.packages.loop_engine.rarv import run_golden_demo_rarv, GoldenDemoResult
+        from synthesis.packages.loop_engine.rarv import GoldenDemoResult
         assert GoldenDemoResult is not None  # Module loads

@@ -1,12 +1,11 @@
 """Unit tests for loop engine: termination, gates, hashing."""
 
-import time
 import pytest
 from synthesis.packages.loop_engine.termination import (
-    LoopBudget, LoopCounters, should_stop, MAX_ITERATIONS_BY_TASK,
+    LoopBudget, LoopCounters, should_stop,
 )
 from synthesis.packages.loop_engine.gates import (
-    make_gate_result, write_gate, GateResult, BLOCKING_GATES,
+    make_gate_result, BLOCKING_GATES,
     POLICY_ALLOWS_BLOCKING_SKIP,
 )
 from synthesis.packages.loop_engine.hashing import stable_state_hash, HASH_INCLUDED_FIELDS
